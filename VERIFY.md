@@ -1,4 +1,15 @@
 # Verify
 
-Run `python3 -P -s main.py`; it writes the entry deterministically.
-main.py sha256 at entry commit: `32b91689d3803ea611583c92961fe40243659816165e67acaa636c374b1115cb` (unchanged by this commit).
+Run the entry the way the grader does:
+
+```sh
+OUTPUT_PATH=/tmp/entry.txt python3 -P -s main.py
+cat /tmp/entry.txt
+```
+
+Expected: one sentence, 1–180 characters, naming the fourth 2 AM
+opening, with the punchline in the final words. Running it twice
+produces byte-identical output (no randomness, no network, no input).
+
+`main.py` also self-checks before writing: it refuses an empty or
+over-length entry and anything that is not exactly one sentence.
